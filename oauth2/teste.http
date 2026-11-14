@@ -1,0 +1,24 @@
+### 1: Gera o Token e salva Automaticamente
+# @name login
+POST http://localhost:3000/oauth/token
+Content-Type: application/json
+
+{
+  "cliente_id": "sistema_financeiro_id",
+  "cliente_informação": "senha",
+  "Tipo_Permissão": "Credencial_Cliente"
+}
+
+### 2: Bloqueio (Senha errada)
+POST http://localhost:3000/oauth/token
+Content-Type: application/json
+
+{
+  "cliente_id": "sistema_financeiro_id",
+  "cliente_informação": "SENHA",
+  "Tipo_Permissão": "Credencial_Cliente"
+}
+
+### 3: Usar o Token
+GET http://localhost:3000/api/dados_protegidos
+Authorization: Bearer {{login.response.body.access_token}}
