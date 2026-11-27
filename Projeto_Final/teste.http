@@ -1,0 +1,19 @@
+###
+POST http://localhost:8000/veiculos
+Content-Type: application/json
+
+{
+    "id_categoria": 1,
+    "nome": "HB20 Sense",
+    "marca": "Hyundai",
+    "cor": "Branco",
+    "ano": 2024,
+    "capacidade_passageiros": 5,
+    "finalidade": "Urbano",
+    "valor_diaria": 115.00,
+    "placa": "tst1a99"
+}
+
+###
+GET http://localhost:8000/veiculos
+###
