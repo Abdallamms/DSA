@@ -1,4 +1,4 @@
-###
+### Adicionar Veículo
 POST http://localhost:8000/veiculos
 Content-Type: application/json
 
@@ -14,6 +14,44 @@ Content-Type: application/json
     "placa": "tst1a99"
 }
 
-###
+### Listar Veículos
 GET http://localhost:8000/veiculos
+
+### Deletar um Veículo (troque o 14 pelo id do veículo que deseja)
+DELETE http://localhost:8000/veiculos/14
 ###
+
+### Mudar apenas os status do veículo selecionado
+PATCH http://localhost:8000/veiculos/6
+Content-Type: application/json
+
+{
+    "ano" : 2023,
+    "status": "Alugado"
+}
+
+### Adicionar Cliente
+POST http://localhost:8000/clientes
+Content-Type: application/json
+
+{
+    "nome": "Carlos Mendes",
+    "contato": "51991234567",
+    "email": "carlos@email.com",
+    "cnh": "45678912300",
+    "categoria_habilitacao": "ab"
+}
+### Listar Clientes Cadastrados
+GET http://localhost:8000/clientes
+
+### Excluir um cliente (fazer o mesmo que já foi feito com a Request de Veículos)
+DELETE http://localhost:8000/clientes/3
+
+### Mudar apenas o status do cliente 2
+PATCH http://localhost:8000/clientes/2
+Content-Type: application/json
+
+{
+    "nome": "Mariana da Costa",
+    "categoria_habilitacao": "AB"
+}
