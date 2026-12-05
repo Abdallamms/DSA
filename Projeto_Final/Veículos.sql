@@ -38,8 +38,6 @@ CREATE TABLE Clientes (
     categoria_habilitacao VARCHAR(5) NOT NULL
 );
 
-<<<<<<< HEAD
-=======
 CREATE TABLE Locacoes (
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     id_cliente INT NOT NULL,
@@ -52,7 +50,6 @@ CREATE TABLE Locacoes (
 );
 
 
->>>>>>> cdc569f (métodos de locações, sisteme de recomendação)
 DELIMITER //
 CREATE TRIGGER tg_placa_insert
 BEFORE INSERT ON Veiculos
@@ -82,11 +79,8 @@ INSERT INTO Tipo_Veiculo (nome) VALUES
 ("Caminhao"), 
 ("Onibus");
 
-<<<<<<< HEAD
-=======
-
->>>>>>> cdc569f (métodos de locações, sisteme de recomendação)
-INSERT INTO Categorias (id_tipo, nome, cnh_exigida) VALUES /*Números que correpondentes a cada categoria comentado abaixo*/
+INSERT INTO Categorias (id_tipo, nome, cnh_exigida) VALUES 
+/*Números que correpondentes a cada categoria comentado abaixo*/
 (1, "Hatch", "B"),  /*1*/      
 (1, "Sedan", "B"),  /*2*/      
 (1, "SUV", "B"),    /*3*/
