@@ -22,12 +22,11 @@ DELETE http://localhost:8000/veiculos/14
 ###
 
 ### Mudar apenas os status do veículo selecionado
-PATCH http://localhost:8000/veiculos/6
+PATCH http://localhost:8000/veiculos/7
 Content-Type: application/json
 
 {
-    "ano" : 2023,
-    "status": "Alugado"
+    "status": "Disponivel"
 }
 
 ### Adicionar Cliente
@@ -44,10 +43,10 @@ Content-Type: application/json
 ### Listar Clientes Cadastrados
 GET http://localhost:8000/clientes
 
-### Excluir um cliente (fazer o mesmo que já foi feito com a Request de Veículos)
+### Excluir um cliente
 DELETE http://localhost:8000/clientes/3
 
-### Mudar apenas o status do cliente 2
+### Mudar apenas o status do cliente
 PATCH http://localhost:8000/clientes/2
 Content-Type: application/json
 
@@ -55,3 +54,32 @@ Content-Type: application/json
     "nome": "Mariana da Costa",
     "categoria_habilitacao": "AB"
 }
+
+### Testar Consultor
+POST http://localhost:8000/recomendar
+Content-Type: application/json
+
+{
+    "capacidade_passageiros": 4,
+    "finalidade": "Viagem",
+    "valor_diaria": 300,
+    "cnh": "b"
+}
+
+### Alugar um veículo
+POST http://localhost:8000/locacoes
+Content-Type: application/json
+
+{
+    "id_cliente": 10,
+    "id_veiculo": 7,
+    "data_retirada": "2026-11-10",
+    "data_devolucao": "2026-12-14"
+}
+
+### Listar as Locações
+GET http://localhost:8000/locacoes
+
+### Devolver o veículo da locação (troque o 1 correspondente ao ID que deseja devolver)
+PATCH http://localhost:8000/locacoes/5
+###
